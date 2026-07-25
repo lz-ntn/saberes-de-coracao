@@ -164,7 +164,6 @@ async function carregarDados() {
             renderizarSaberes(saberesFiltrados.slice(inicio, fim));
             atualizarPaginacao();
         }
-        saberDoDia();
     }
     try {
         const response = await fetch('/api/dados');
@@ -178,16 +177,6 @@ async function carregarDados() {
             if (dados && dados.saberes) dados.saberes = dados.saberes.map(normalizarSaber);
             salvarDadosCache(novosDados);
             atualizarEstatisticas();
-            const gridAtualizado = document.getElementById('cardsGrid');
-            if (gridAtualizado) {
-                const saberesFiltrados = obterSaberesFiltrados();
-                const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
-                const fim = inicio + ITENS_POR_PAGINA;
-                renderizarSaberes(saberesFiltrados.slice(inicio, fim));
-                atualizarPaginacao();
-            }
-            saberDoDia();
-        } else {
             const gridAtualizado = document.getElementById('cardsGrid');
             if (gridAtualizado) {
                 const saberesFiltrados = obterSaberesFiltrados();
@@ -217,7 +206,6 @@ async function carregarDados() {
                     renderizarSaberes(saberesFiltrados.slice(inicio, fim));
                     atualizarPaginacao();
                 }
-                saberDoDia();
                 mostrarToast('✅ Dados carregados via fallback', 'sucesso');
             } catch (fallbackError) {
                 tratarErro(fallbackError, 'Fallback JSON');

@@ -120,10 +120,7 @@ document.addEventListener('click', function (e) {
     if (card) {
       const id = card.dataset.saberId;
       if (e.target.closest('.card-fav')) {
-        const btn = e.target.closest('.card-fav');
         toggleFavorito(id, e);
-        btn.textContent = isFavorito(id) ? '❤️' : '🤍';
-        btn.classList.toggle('active', isFavorito(id));
         return;
       }
       abrirSaber(id);
